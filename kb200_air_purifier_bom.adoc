@@ -1,0 +1,142 @@
+= KB200 Air Purifier BOM (Preliminary Estimates)
+:author: Guangzhou Haike Electronics Technology Co., Ltd.
+:revdate: 2025-07-23
+:toc:
+
+== Company Information
+
+*Guangzhou Haike Electronics Technology Co., Ltd.*
+
+*Address:* Rm 406, No.9 Factory Building, 1st Langqing Rd, Nansha District, Guangzhou, P.R China (Office only)  
+*Tel:* 86 20 3490 4409  
+*Fax:* 86 20 3478 1780  
+*Email:* ellena@gzhaike.com  
+*Web:* www.hoko-airpurifier.com
+
+== Product Summary
+
+|===
+|Category |Model |Supplier |Unit Price EXW (USD)
+|Air Purifier |KB200 |Guangzhou Haike Electronics Technology Co., Ltd. |$41.39
+|===
+
+*Note: Based on annual sales volume of 50,000 units*
+
+== Bill of Materials
+
+=== 1. Plastic Parts
+
+|===
+|No. |Part Name |Material Specifications |Qty/Unit |Unit |Unit Price (USD) |Sub Total
+|1 |Front shell |ABS 121H, matte-YS1284A white |1 |pcs |1.29 |1.29
+|2 |Rear shell |ABS 121H, matte-YS1284A white |1 |pcs |1.16 |1.16
+|3 |Air outlet grille |ABS 121H, matte-YS1284A black |1 |pcs |0.61 |0.61
+|4 |Snail |ABS 121H, plain black |1 |pcs |1.26 |1.26
+|5 |Fan fixing bracket |ABS 121H, plain black |1 |pcs |1.31 |1.31
+|6 |Filter fixing box |ABS 121H, etched black |1 |pcs |1.07 |1.07
+|7 |Display lens |PC, high gloss colorless and transparent |1 |pcs |0.29 |0.29
+|8 |LCD display panel bracket |ABS HP171-9012, plain black |1 |pcs |0.14 |0.14
+|9 |Base |ABS 121H, etched black |1 |pcs |0.72 |0.72
+|10 |Power box upper cover |ABS flame retardant, plain black |1 |pcs |0.37 |0.37
+|11 |Power box lower cover |ABS flame retardant, plain black |1 |pcs |0.37 |0.37
+|12 |Button bracket |ABS 121H, plain gray |1 |pcs |0.09 |0.09
+|13 |Button |ABS 121H, plain gray |3 |pcs |0.10 |0.30
+|14 |USB decorative bracket |ABS 121H, plain gray |1 |pcs |0.06 |0.06
+|15 |Air guide shell |ABS 121H, plain black |1 |pcs |0.50 |0.50
+|16 |Light guide bar |PC, high gloss white translucent |1 |pcs |0.11 |0.11
+|17 |Light guide bar fixing bracket |ABS 121H, plain black |1 |pcs |0.15 |0.15
+|18 |Sensor Box |ABS 121H, ordinary gloss black |1 |pcs |0.09 |0.09
+|19 |Filter bracket |ABS 121H, ordinary gloss black |1 |pcs |0.93 |0.93
+|20 |Wind wheel |/ |1 |pcs |0.58 |0.58
+|21 |Motor fixing bracket |PP+30GF black |1 |pcs |0.11 |0.11
+|**Total Plastic Parts** | | | | | |**11.31**
+|===
+
+=== 2. Electronic Parts
+
+|===
+|No. |Part Name |Material Specifications |Qty/Unit |Unit |Unit Price (USD) |Sub Total
+|1 |DC brushless motor |DC24V; 42W; 1100 rpm; cable length 550mm; terminal PH-4 |1 |pcs |3.86 |3.86
+|2 |LED digital tube screen + PCBA board |DISPLAY/with light board/Tuya WiFi |1 |pcs |3.29 |3.29
+|3 |Control board |control board; +Tuya WiFi module |1 |pcs |4.57 |4.57
+|4 |Light strip |length 179mm |1 |pcs |0.71 |0.71
+|5 |USB-C-charging board |two USB-C2 USB-C output interface |1 |pcs |0.71 |0.71
+|6 |Dust sensor |5V 3 sensor |1 |pcs |2.07 |2.07
+|7 |Power cord-printed gauge |A (15 W) power output |1 |pcs |0.93 |0.93
+|8 |Hall switch |Dust printed gauge two-plug; model color; white |1 |pcs |0.43 |0.43
+|9 |Internal wire | |1 |pcs |0.71 |0.71
+|**Total Electronic Parts** | | | | | |**17.28**
+|===
+
+=== 3. Other Parts
+
+|===
+|No. |Part Name |Material Specifications |Qty/Unit |Unit |Unit Price (USD) |Sub Total
+|1 |Flange nut |M6*5, nickel-plated, ROHS |1 |pcs |0.020 |0.020
+|2 |Black silicone machine foot pad |Hardness 70 degrees REVA 12.2X11.3mm |1 |pcs |0.290 |0.290
+|3 |Self-tapping screw |M4*10, P head BT thread, white zinc-plated, cross slot, ROHS |30 |pcs |0.120 |3.600
+|4 |Cable tie |Cable tie/6P-4 nylon, fireproof |4 |pcs |0.010 |0.040
+|**Total Other Parts** | | | | | |**3.95**
+|===
+
+=== 4. Package Parts
+
+|===
+|No. |Part Name |Material Specifications |Qty/Unit |Unit |Unit Price (USD) |Sub Total
+|1 |Upper foam |Material 50g, open, drawstrings at both ends |1 |pcs |0.550 |0.550
+|2 |Lower foam |22*185mm coated paper |1 |pcs |0.550 |0.550
+|3 |PE bag for product |Brown box |1 |pcs |0.060 |0.060
+|4 |Nameplate |PE transparent, 160*240MM, 160 direction opening, self-sealing bag |1 |pcs |0.040 |0.040
+|5 |Carton box |A5 double copper paper, black and white brush |1 |pcs |0.860 |0.860
+|6 |Plastic bag for instruction manual | |1 |pcs |0.010 |0.010
+|7 |Instruction manual | |1 |pcs |0.140 |0.140
+|**Total Package Parts** | | | | | |**2.21**
+|===
+
+=== 5. Others
+
+|===
+|No. |Part Name |Material Specifications |Qty/Unit |Unit |Unit Price (USD) |Sub Total
+|1 |H13 filter + activated carbon |410*266*38mm |1 |pcs |3.720 |3.72
+|**Total Others** | | | | | |**3.72**
+|===
+
+== Cost Summary
+
+|===
+|Cost Category |Amount (USD)
+|Total Material Cost |34.960
+|Labor Costs (excluding manufacturing costs) |2.150
+|Profit |3.570
+|Miscellaneous (management & manufacturing costs) |0.710
+|**Total EXW USD** |**41.39**
+|===
+
+== Remarks
+
+1. The price is based on the exchange rate of USD:CNY = 1:7
+2. The above price is based on an annual sales volume of 50,000 units
+
+== Key Technical Specifications
+
+=== Power System
+- **Input Voltage:** 24V DC (based on motor specification)
+- **Motor Power:** 42W DC brushless motor
+- **Motor Speed:** 1100 rpm
+- **Power Output:** 15W (USB-C charging board)
+
+=== Connectivity
+- **WiFi Module:** Tuya WiFi (integrated in control board)
+- **Display:** LED digital tube screen with light board
+- **Sensors:** 5V dust sensor
+
+=== Physical Dimensions
+- **Filter Size:** 410×266×38mm (H13 filter + activated carbon)
+- **Light Strip:** 179mm length
+
+=== Materials
+- **Primary Housing:** ABS 121H (various finishes)
+- **Display Lens:** PC, high gloss colorless and transparent
+- **Light Guide:** PC, high gloss white translucent
+- **Wind Wheel:** PP+30GF black
+

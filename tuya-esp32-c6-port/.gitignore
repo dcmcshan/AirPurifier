@@ -1,0 +1,62 @@
+# Build output
+build/
+dist/
+*.bin
+*.elf
+*.map
+
+# ESP-IDF specific
+sdkconfig
+sdkconfig.old
+.config
+.config.old
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.pytest_cache/
+
+# Original SDK (may contain proprietary code)
+src/original-c3-sdk/
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# Dependencies
+components/*/build/
+managed_components/
+
+# Local environment
+.env
+.env.local
+
+# Documentation build
+docs/_build/
+docs/html/
+docs/latex/
+
+# Test results
+test_results/
+coverage/
+
+# Tools and utilities output
+tools/*.log
+tools/temp/
+

@@ -1,0 +1,371 @@
+
+= Low-Cost Smart Air Purifier Proposal
+:author: Syzygyx, Inc
+:revdate: 2024-08-09
+:toc:
+
+== Overview
+We are developing a low-cost, connected air purifier with integrated air quality sensing to verify HEPA filter performance. The device will include essential user controls, visual AQI feedback, and compatibility with major smart home ecosystems.
+
+== Core Features
+- **Air Quality Sensing:** PM2.5 sensor (laser or LED-based) to measure particulate levels and track filter effectiveness.
+- **Controls:** On/Off button and Mode button.
+- **Feedback:** Multi-color LED indicator for air quality status (green/yellow/red).
+- **Connectivity:** Support for Thread, Matter, Wi-Fi, BLE, Alexa, Google Home, Apple Home, Tuya, etc., via cost-efficient IoT module.
+- **Filtration:** HEPA-grade filter system in compact housing.
+
+== Development Scope
+1. **Design Finalization** – Confirm form factor, electronics layout, and airflow pathway for optimal purification efficiency.
+2. **Component Sourcing** – Select AQI sensor, wireless modules, HEPA filter media, motor, and housing materials.
+3. **Prototype Fabrication** – Build initial working units for performance testing and smart home integration.
+4. **Testing & Iteration** – Validate AQI readings, airflow, noise levels, and connectivity features.
+5. **Manufacturing Prep** – Create BOM, assembly guide, and QC checklist for production scale-up.
+
+== Timeline & Budget
+* Duration: 6 weeks (design to tested prototype)
+* Rate: $1,250/week (total: $7,500)
+* Location: Manufacturing and prototyping coordinated with China-based partners
+
+== Deliverables
+- 2–3 functional prototypes with integrated AQI sensor and wireless connectivity
+- Complete BOM with cost analysis
+- Assembly instructions and manufacturing notes for mass production
+- Initial firmware supporting connectivity and AQI feedback
+
+== Target Outcome
+An affordable, smart air purifier ready for mass production with proven AQI-based performance measurement, meeting cost-sensitive market demands while retaining essential smart home compatibility.
+
+== Design Considerations
+
+=== Dual PM2.5 Sensor Configuration
+For enhanced filter performance monitoring, the system could incorporate **two PM2.5 sensors** - one positioned at the air intake and another at the filtered air output. This dual-sensor approach would provide several advantages:
+
+==== **Filter Effectiveness Measurement:**
+- **Real-time filtration efficiency** calculation by comparing inlet vs outlet particle counts
+- **Quantitative filter performance** metrics (e.g., "Filter removing 95% of PM2.5 particles")
+- **Filter degradation tracking** over time as efficiency decreases
+
+==== **Intelligent Filter Replacement Alerts:**
+- **Data-driven replacement timing** based on actual performance rather than time estimates
+- **Cost optimization** for users by avoiding premature filter changes
+- **Performance-based maintenance** scheduling
+
+==== **Implementation Considerations:**
+|===
+| Aspect | Single Sensor | Dual Sensor
+| **BOM Cost Impact** | Baseline | +$2.20 (LED) or +$7.20 (Laser)
+| **Sensor Placement** | Output only | Intake + Output positioning
+| **Calibration Complexity** | Standard | Requires sensor matching
+| **Data Processing** | Direct AQI reading | Efficiency calculation algorithms
+| **User Value** | Air quality monitoring | Filter performance + AQI
+|===
+
+==== **Technical Implementation:**
+- **Sensor synchronization** to account for airflow delay between intake and output
+- **Environmental compensation** for temperature/humidity differences across the filter
+- **Algorithm development** for filter efficiency calculations and trend analysis
+- **User interface design** to display both current air quality and filter performance metrics
+
+This dual-sensor configuration would differentiate the product by providing **measurable filter performance data** - a feature not commonly available in consumer air purifiers, while adding minimal complexity to the ESP32-C6 based electronics design.
+
+=== DIY LED Dust Sensor Design
+For maximum cost optimization at 50,000+ unit volumes, a **custom LED-photodiode dust sensor** could be integrated directly into the airflow path, eliminating the need for packaged sensor modules.
+
+==== **Discrete Component Approach:**
+|===
+| Component | Part Number Example | Cost (50k units) | Notes
+| Infrared LED (940nm) | TSAL6200 | $0.08 | High-power IR emitter
+| Photodiode | BPW21R | $0.12 | Silicon PIN photodiode
+| LED Driver Resistor | 0805 SMT | $0.002 | Current limiting
+| Op-Amp (photodiode) | LMV358 | $0.05 | Dual op-amp for signal conditioning
+| ADC filtering components | Passive SMT | $0.01 | RC filtering
+| **Total sensor cost** | | **$0.26** | vs $2.20 for GP2Y1010AU0F
+|===
+
+==== **Integration Advantages:**
+- **Leverages existing airflow** - uses the main purifier fan for particle movement
+- **No separate fan required** - unlike packaged sensors with internal fans
+- **Custom optical chamber** - optimized for specific airflow characteristics
+- **Direct PCB mounting** - eliminates connector and housing overhead
+
+==== **Technical Implementation:**
+```
+Air Intake → LED Beam Path → Photodiode → Filter → Fan → Air Output
+            (Particle scattering detection)
+```
+
+- **LED pulsing** at ~1kHz to distinguish from ambient light
+- **Synchronous detection** using ESP32-C6 ADC with software lock-in amplifier
+- **Calibration algorithm** correlating scattered light intensity to particle density
+- **Temperature compensation** using integrated AHT20 sensor data
+
+==== **Cost Analysis:**
+|===
+| Sensor Approach | Unit Cost (50k) | Total Cost (50k units) | Savings vs GP2Y
+| GP2Y1010AU0F clone | $2.20 | $110,000 | Baseline
+| **DIY LED/Photodiode** | **$0.26** | **$13,000** | **$97,000 (88% reduction)**
+| **Dual DIY sensors** | **$0.52** | **$26,000** | **$84,000 savings vs single GP2Y**
+|===
+
+==== **Development Considerations:**
+- **Prototype phase:** Use GP2Y1010AU0F for rapid development and algorithm validation
+- **Custom sensor development:** Parallel track for production optimization
+- **Calibration requirements:** Field calibration against reference particle counters
+- **Mechanical integration:** Optical chamber design integrated with housing airflow
+
+==== **Performance Trade-offs:**
+|===
+| Aspect | Packaged Sensor (GP2Y) | DIY LED/Photodiode
+| **Accuracy** | Factory calibrated | Requires custom calibration
+| **Particle size range** | Optimized optics | Broader, less selective
+| **Environmental stability** | Proven design | Requires validation
+| **Development time** | Immediate use | 4-6 weeks additional
+| **Cost at volume** | $2.20+ | $0.26
+|===
+
+==== **Risk Mitigation:**
+1. **Parallel development** - validate with GP2Y while developing DIY sensor
+2. **Reference calibration** - correlate DIY readings to professional particle counters
+3. **Environmental testing** - validate performance across temperature/humidity ranges
+4. **Fallback option** - maintain GP2Y compatibility if DIY sensor validation fails
+
+This DIY approach could enable **dual-sensor configurations at lower cost than single packaged sensors**, providing exceptional value through measurable filter performance at mass production scale.
+
+== COTS Electronics Prototype BOM – ESP32-C6 Baseline
+|===
+| Component | Part Number/Source | Prototype Cost (USD) | Notes
+| ESP32-C6-DevKitC-1 | Espressif/Digikey | 18.00 | Main development board
+| PMS5003 Breakout | Adafruit #3686 | 39.95 | Laser PM2.5 sensor module
+| AHT20 Temp/Humidity | Adafruit #4566 | 4.95 | I2C breakout board
+| RGB LED (NeoPixel) | Adafruit #1938 | 0.75 | Individual addressable LED
+| Tactile Buttons (2x) | Adafruit #1119 | 2.50 | 12mm square buttons
+| Half-size Breadboard | Adafruit #64 | 5.00 | Solderless prototyping
+| Jumper Wire Kit | Adafruit #758 | 7.95 | M-M, M-F, F-F wires
+| USB-C Power Supply | Adafruit #4298 | 7.95 | 5V 3A for ESP32-C6
+| Prototype Enclosure | Hammond 1593K | 12.00 | ABS plastic case
+| **Alternative: LED Sensor** | | |
+| GP2Y1010AU0F Breakout | SparkFun SEN-09689 | 14.95 | LED-based dust sensor
+|===
+
+=== COTS Prototype Configurations
+|===
+| Configuration | Total Cost (USD) | Sensor Type | Target Use Case
+| **Laser Sensor Prototype** | 98.10 | PMS5003 (precise) | Proof-of-concept, accuracy validation
+| **LED Sensor Prototype** | 73.10 | GP2Y1010AU0F (basic) | Cost optimization, basic AQI
+|===
+
+=== Prototype Assembly Approach
+- **No custom PCB required** – all connections via breadboard and jumper wires
+- **Rapid iteration** – components can be easily swapped and tested
+- **Modular design** – sensors and peripherals on separate breakout boards
+- **Professional enclosure** – Hammond case provides clean demo appearance
+
+== Weekly Task Breakdown
+=== Week 1 – Requirements & Sourcing
+- Finalize design requirements
+- Confirm compliance requirements
+- Contact suppliers
+- Begin mechanical concept sketches
+
+=== Week 2 – COTS Component Selection & Ordering
+- Order ESP32-C6 DevKit and breakout boards
+- Select sensor modules (PMS5003 vs GP2Y1010AU0F)
+- Order prototype enclosure and assembly hardware
+- Begin breadboard layout planning
+
+=== Week 3 – Electronics Assembly & Basic Firmware
+- Assemble COTS components on breadboard
+- Validate I2C communications (AHT20, potential OLED)
+- Implement basic sensor reading firmware
+- Test RGB LED control and button inputs
+
+=== Week 4 – System Integration & Testing
+- Integrate all COTS components in prototype enclosure
+- Validate PM2.5 sensor readings and calibration
+- Test temperature/humidity sensor integration
+- Implement AQI calculation algorithms
+
+=== Week 5 – Thread/Matter & Smart Home Integration
+- Implement Thread mesh networking on ESP32-C6
+- Configure Matter device commissioning
+- Test integration with Apple Home, Google Home, Alexa
+- Validate OTA firmware update capability
+
+=== Week 6 – Final Testing & Documentation
+- Comprehensive sensor accuracy validation
+- Thread network reliability testing
+- Create final COTS BOM with supplier links
+- Document breadboard assembly instructions
+- Prepare demo units for customer delivery
+
+[appendix]
+== Appendix A – LED PM2.5 Sensor Option
+
+=== Overview
+For applications where precision particulate measurement is not critical, an LED scattering PM2.5 sensor (e.g., Sharp GP2Y1010AU0F or clone) can be used in place of a laser PMS5003-class sensor.
+
+=== Prototype BOM (LED Sensor Version)
+|===
+| Item | Example | Unit Cost (USD)
+| LED dust sensor | GP2Y1010AU0F or clone | 6.00
+| Wireless MCU | ESP32-S3-WROOM-1 (Wi-Fi/BLE) | 6.50
+| Alt: Thread/Matter | ESP32-H2 | 4.00
+| Fan 120 mm BLDC | Generic | 9.00
+| HEPA cartridge | OEM | 7.00
+| Temp/RH | AHT20/SHTC3 | 1.20
+| Buttons (x2) | 12×12mm tact | 0.25
+| RGB LED | 5mm diffused | 0.50
+| PSU 12 V 2 A | Generic | 5.50
+| PCB + assembly | JLCPCB | 12.00
+| Housing (3D printed) | ABS | 20.00
+| Misc hardware | Screws/wires | 1.50
+|===
+
+=== 50,000-Unit BOM Estimate (LED Sensor Version)
+|===
+| Item | Unit Cost (USD)
+| LED dust sensor (GP2Y-class) | 2.20
+| ESP32-S3-WROOM-1 (Wi-Fi/BLE) | 2.85
+| Alt: ESP32-H2 (Thread/Matter/BLE) | 2.40
+| Fan 120 mm BLDC | 3.40
+| HEPA cartridge | 2.40
+| Temp/RH (AHT20/SHTC3) | 0.45
+| Buttons (x2) | 0.04
+| RGB LED | 0.08
+| PSU 12 V 2 A | 1.85
+| PCB + SMT assembly | 1.65
+| Housing (Injection, amortized) | 2.10
+| Misc hardware | 0.35
+|===
+
+*Per-unit cost (Wi-Fi/BLE SKU):* 17.87 USD  
+*Per-unit cost (Thread/Matter SKU):* 17.42 USD  
+*Tooling:* ~18k–25k USD one-time
+
+=== Cost Benefit Over PMS5003-Class Sensor
+|===
+| Item | PMS5003 Version | LED Sensor Version | Difference
+| Per-unit BOM (50k) | 21.92 | 17.87 | 4.05
+| First run (50k units) | 1,096,000 | 893,500 | 202,500
+|===
+
+Benefit: The LED sensor option reduces per-unit cost by ~18% and saves over 200k USD on a 50,000-unit run.
+
+=== Recommendation
+For Rev A targeting aggressive cost and fast time-to-market, adopt the LED PM2.5 sensor with coarse AQI indication. If market feedback demands numerical AQI reporting or tighter accuracy, consider a PMS5003-class or custom laser sensor in Rev B.
+
+== Appendix B – Custom PCB vs COTS ESP32-C6 Analysis
+
+=== Development Phase Comparison
+
+|===
+| Aspect | COTS ESP32-C6 DevKit | Custom PCB with ESP32-C6
+| **Prototype Timeline** | 2-3 weeks | 6-8 weeks
+| **Initial Investment** | $100-200 | $5,000-15,000
+| **Design Flexibility** | Limited to breakout pinouts | Full GPIO control
+| **Size Optimization** | ~40x25mm dev board | Optimized for application
+| **Production Scalability** | Not suitable | Required for mass production
+| **Component Integration** | Breadboard/jumper wires | Integrated traces
+| **RF Performance** | Pre-certified module | Requires certification testing
+| **Power Efficiency** | Standard LDO regulators | Optimized power management
+|===
+
+=== COTS Approach Advantages
+
+==== **Rapid Prototyping Benefits:**
+- **Pre-certified RF module** – FCC/CE/IC approvals included
+- **Proven hardware design** – eliminates board-level debugging
+- **Immediate availability** – no fabrication lead times
+- **Modular testing** – individual components easily swapped
+- **Lower risk** – established supply chain and documentation
+
+==== **Development Speed:**
+- **Week 1-2:** Component procurement and assembly
+- **Week 3-4:** Firmware development and sensor integration  
+- **Week 5-6:** Thread/Matter implementation and testing
+- **No PCB design cycle** – eliminates 4-6 week fabrication delay
+
+==== **Cost Structure (Prototype Phase):**
+|===
+| Item | COTS Cost | Custom PCB Cost
+| ESP32-C6 DevKit | $18.00 | -
+| Custom PCB design | - | $3,000-5,000
+| PCB fabrication (10 units) | - | $500-800
+| ESP32-C6 module (10 units) | - | $35-50
+| Assembly labor | $50 | $200-400
+| **Total for 2 prototypes** | **$136** | **$4,000-6,500**
+|===
+
+=== Custom PCB Advantages (Production Phase)
+
+==== **Cost Optimization:**
+- **Size reduction:** 60-80% smaller than DevKit approach
+- **Component integration:** Eliminates breakout board overhead
+- **Power efficiency:** Custom regulators and power management
+- **Manufacturing cost:** $2-4 per unit vs $18+ for DevKit
+
+==== **Production Requirements:**
+|===
+| Feature | COTS Limitation | Custom PCB Solution
+| **Form Factor** | Fixed 40x25mm board | Optimized to housing constraints
+| **Connector Overhead** | USB-C, headers, LEDs | Only required interfaces
+| **Power Management** | Generic 3.3V LDO | Application-specific PMIC
+| **Sensor Integration** | External breakout boards | Integrated sensor footprints
+| **Manufacturing** | Hand assembly required | Automated SMT placement
+|===
+
+=== Hybrid Development Strategy
+
+==== **Phase 1: COTS Prototyping (Weeks 1-6)**
+- Rapid proof-of-concept with ESP32-C6 DevKit
+- Thread/Matter firmware development
+- Sensor integration and algorithm validation
+- Smart home ecosystem testing
+
+==== **Phase 2: Custom PCB Design (Weeks 7-14)**
+- Schematic design based on validated COTS prototype
+- Layout optimization for size and EMI performance
+- Prototype PCB fabrication and assembly
+- Regulatory pre-compliance testing
+
+==== **Phase 3: Production Preparation (Weeks 15-18)**
+- Final PCB revision based on testing feedback
+- Manufacturing partner qualification
+- Production tooling and test fixture development
+- Regulatory certification completion
+
+=== ESP32-C6 Module Selection for Custom PCB
+
+|===
+| Module | Dimensions (mm) | Flash | Price (1k+) | Notes
+| ESP32-C6-WROOM-1 | 20.5 x 15.4 | 4MB | $3.20 | Standard module, antenna
+| ESP32-C6-WROOM-1U | 20.5 x 15.4 | 4MB | $3.50 | U.FL connector for ext antenna
+| ESP32-C6-MINI-1 | 13.2 x 16.6 | 4MB | $2.85 | Compact, PCB antenna
+| ESP32-C6 (bare chip) | 5 x 5 | External | $2.10 | Requires advanced layout
+|===
+
+=== Recommendation by Development Stage
+
+==== **Prototype/Proof-of-Concept:**
+✅ **Use COTS ESP32-C6 DevKit approach**
+- Fastest time-to-market for validation
+- Lowest upfront investment risk
+- Maximum flexibility for iteration
+
+==== **Pre-Production (>100 units):**
+✅ **Transition to Custom PCB with ESP32-C6-MINI-1**
+- Significant size and cost reduction
+- Maintains certified RF performance
+- Suitable for pilot production runs
+
+==== **Mass Production (>10k units):**
+✅ **Optimized Custom PCB with ESP32-C6 bare chip**
+- Maximum cost optimization
+- Application-specific form factor
+- Full manufacturing automation capability
+
+=== Risk Mitigation Strategy
+1. **Prototype with COTS** to validate concept and firmware
+2. **Parallel custom PCB development** once COTS prototype proven
+3. **Maintain COTS backup** for initial production if custom PCB delayed
+4. **Leverage ESP32-C6 ecosystem** – same firmware base across both approaches
