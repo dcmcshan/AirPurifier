@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "asciidoctor.asciidoctor-vscode",
+    "shd101wyy.markdown-preview-enhanced",
+    "jebbs.plantuml",
+    "yuzutech.kroki"
+  ]
+}

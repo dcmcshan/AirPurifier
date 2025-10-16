@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "/Users/danielmcshan/GitHub/AirPurifier/logs/.f8091622e273e81fa91e71bec43eba52da7cac0f-audit.json",
+    "files": [
+        {
+            "date": 1760554231654,
+            "name": "/Users/danielmcshan/GitHub/AirPurifier/logs/mcp-puppeteer-2025-10-15.log",
+            "hash": "42f02e6c889893c38e0bcaa4ed54790bd172cbf9f0ffb656fe0fcfc5e32aea99"
+        }
+    ],
+    "hashType": "sha256"
+}
